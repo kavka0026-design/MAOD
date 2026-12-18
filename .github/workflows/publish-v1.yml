@@ -1,0 +1,27 @@
+name: Publish MAOD v1.0.0
+on:
+  push:
+    branches: [publish-v1.0.0]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'kavka0026-design/MAOD'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Publish the reviewed snapshot only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: kavka0026-design/MAOD
+          TARGET: 12180ca45ed4cf992c9a3f93a517bb8e1d7db73f
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GH_REPO/commits/main --jq .sha)" = "$TARGET"
+          gh api repos/$GH_REPO/git/matching-refs/tags/v1.0.0 --jq '.[].ref' > refs.txt
+          if grep -Fxq refs/tags/v1.0.0 refs.txt; then
+            test "$(gh api repos/$GH_REPO/commits/v1.0.0 --jq .sha)" = "$TARGET"
+          fi
+          gh release create v1.0.0 --target "$TARGET" --title 'MAOD v1.0.0 · 八器官饮食评分开发' --notes '第一部分开发队列研究快照，涵盖 WebQ 质控至 Step 10h。553 个预期路径全部存在，608 项检查通过。肝脏 Step 07 的两项历史来源例外保留。尚未完成独立验证。仅发布代码和文档，未重新运行分析。
+
+          [版本说明与索引](https://github.com/kavka0026-design/MAOD/blob/v1.0.0/docs/v1.0.0.md) · [验收与历史例外](https://github.com/kavka0026-design/MAOD/blob/v1.0.0/docs/phase1_audit.md)'
