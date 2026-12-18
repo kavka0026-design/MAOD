@@ -1,0 +1,16 @@
+# Only code and documentation are candidates for Git.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/scripts/
+!/checks/
+!/legacy/
+!/tools/
+!/docs/
+!/scripts/*.py
+!/scripts/*.R
+!/legacy/*.py
+!/checks/*.py
+!/tools/*.py
+!/docs/*.md
