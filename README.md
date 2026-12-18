@@ -12,6 +12,7 @@
 ## 从哪里开始
 
 - [脚本与结果目录](docs/pipeline.md) 记录每一阶段的依赖、输入输出及版本差异。
+- [服务器与 GitHub 版本对应表](docs/version_mapping.md) 记录正式脚本、肝脏历史版本及 Step 03 同名差异。
 - [Git 上手和服务器操作](docs/git.md) 说明首次上传、后续修改、审查和恢复。
 - `scripts/` 为分析代码，`checks/` 为审计、修复和验收脚本，`legacy/` 为旧方案，`tools/` 为项目工具。
 
