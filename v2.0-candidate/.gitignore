@@ -1,0 +1,8 @@
+*
+!.gitignore
+!scripts/
+!checks/
+!scripts/*.py
+!scripts/*.R
+!checks/*.py
+!checks/*.R
